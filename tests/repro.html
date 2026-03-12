@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Content Script Debug</title>
+    <script src="mock_chrome.js"></script>
+    <script src="../content.js"></script>
+</head>
+<body>
+    <h1>Debug Page</h1>
+    <script>
+        console.log("Page loaded");
+        if (window.messageListener) {
+            console.log("Listener exists, sending message...");
+            window.messageListener({ action: "GET_COMMANDER" }, {}, (response) => {
+                console.log("Response received:", response);
+            });
+        } else {
+            console.error("Listener NOT found! Script likely crashed.");
+        }
+    </script>
+</body>
+</html>

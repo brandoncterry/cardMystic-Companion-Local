@@ -1,0 +1,192 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#app {
+    padding: 16px;
+}
+
+header {
+    margin-bottom: 16px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+}
+
+h1 {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #e0e0e0;
+}
+
+.controls-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.controls-bar #query-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #2a2a2a;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+.controls-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.count-label {
+    color: #aaa;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.controls-row #count-input {
+    width: 60px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #2a2a2a;
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+#recommend-btn {
+    flex: 1;
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    background: #4a9eff;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#recommend-btn:hover {
+    background: #3a8eef;
+}
+
+#recommend-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+.grid {
+    display: grid;
+    gap: 12px;
+    padding: 8px;
+    /* Column count set dynamically by JavaScript */
+}
+
+.board-header {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #aaa;
+    border-bottom: 1px solid #333;
+    padding-bottom: 4px;
+    margin-top: 8px;
+}
+
+.board-header:first-child {
+    margin-top: 0;
+}
+
+.card {
+    position: relative;
+    aspect-ratio: 0.715;
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 0.715;
+    object-fit: cover;
+    display: block;
+}
+
+.card-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 4px;
+    font-size: 0.8rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.card:hover .card-name {
+    opacity: 1;
+}
+
+.card-quantity {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.card-rank {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(74, 158, 255, 0.85);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.card-score {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #4a9eff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+#status-message {
+    margin-top: 20px;
+    text-align: center;
+    color: #888;
+}

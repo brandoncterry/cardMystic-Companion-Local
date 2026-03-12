@@ -1,0 +1,99 @@
+# ============================================================
+# Recommender API Server - curl Request Examples
+# ============================================================
+# Replace localhost:3000 with your server host and port.
+
+# ------------------------------------------------------------
+# POST /recommend - Get card recommendations for a partial decklist
+# ------------------------------------------------------------
+
+# Minimal request (just cards)
+curl -X POST http://localhost:3000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cards": ["Sol Ring", "Rhystic Study", "Cyclonic Rift"]
+  }'
+
+# With n, tags, and colorIdentity filters
+curl -X POST http://localhost:3000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cards": ["Sol Ring", "Swords to Plowshares", "Path to Exile"],
+    "n": 20,
+    "tags": ["Creature"],
+    "colorIdentity": "WU"
+  }'
+
+# With commander (auto-resolves color identity from the card database)
+curl -X POST http://localhost:3000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cards": ["Sol Ring", "Arcane Signet", "Command Tower"],
+    "n": 30,
+    "commander": "Atraxa, Praetors' Voice"
+  }'
+
+# With query (ALS candidates are re-ranked by Stephen ColBERT)
+curl -X POST http://localhost:3000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cards": ["Sol Ring", "Llanowar Elves", "Birds of Paradise"],
+    "n": 10,
+    "query": "cheap green ramp spells"
+  }'
+
+# With query, commander, and tags (filtered ALS candidates re-ranked by Stephen)
+curl -X POST http://localhost:3000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cards": ["Sol Ring", "Counterspell", "Brainstorm"],
+    "n": 15,
+    "tags": ["Instant"],
+    "commander": "Muldrotha, the Gravetide",
+    "query": "graveyard recursion"
+  }'
+
+# With exclude_card_data: false (include full card data in response)
+curl -X POST http://localhost:3000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cards": ["Sol Ring", "Rhystic Study", "Cyclonic Rift"],
+    "n": 10,
+    "exclude_card_data": false
+  }'
+
+# ------------------------------------------------------------
+# POST /similar - Find cards similar to a given card
+# ------------------------------------------------------------
+
+# Minimal request
+curl -X POST http://localhost:3000/similar \
+  -H "Content-Type: application/json" \
+  -d '{
+    "card": "Sol Ring"
+  }'
+
+# With n and filters
+curl -X POST http://localhost:3000/similar \
+  -H "Content-Type: application/json" \
+  -d '{
+    "card": "Swords to Plowshares",
+    "n": 10,
+    "tags": ["Instant"],
+    "colorIdentity": "W"
+  }'
+
+# With commander (auto-resolves color identity)
+curl -X POST http://localhost:3000/similar \
+  -H "Content-Type: application/json" \
+  -d '{
+    "card": "Cultivate",
+    "n": 20,
+    "commander": "Korvold, Fae-Cursed King"
+  }'
+
+# ------------------------------------------------------------
+# GET /health - Server health check
+# ------------------------------------------------------------
+
+curl http://localhost:3000/health

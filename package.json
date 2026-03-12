@@ -1,0 +1,12 @@
+{
+  "name": "moxfield-edhrec-extension",
+  "version": "1.2.0",
+  "description": "Chrome extension that displays Moxfield deck cards in a side panel",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

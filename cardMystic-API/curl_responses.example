@@ -1,0 +1,109 @@
+# ============================================================
+# Recommender API Server - Response Format Examples
+# ============================================================
+
+# ------------------------------------------------------------
+# POST /recommend - Success (ALS only, default exclude_card_data: true)
+# ------------------------------------------------------------
+{
+  "results": [
+    { "card_name": "Mana Crypt", "card_data": null, "rank": 1, "score": 0.9523, "scryfall_id": "0cb0c586-..." },
+    { "card_name": "Arcane Signet", "card_data": null, "rank": 2, "score": 0.9187, "scryfall_id": "1486170d-..." },
+    { "card_name": "Command Tower", "card_data": null, "rank": 3, "score": 0.8841, "scryfall_id": "6d921d3e-..." }
+  ]
+}
+
+# ------------------------------------------------------------
+# POST /recommend - Success (with exclude_card_data: false)
+# ------------------------------------------------------------
+{
+  "results": [
+    {
+      "card_name": "Mana Crypt",
+      "card_data": {
+        "id": "0cb0c586-...",
+        "name": "Mana Crypt",
+        "mana_cost": "{0}",
+        "cmc": 0,
+        "type_line": "Artifact",
+        "oracle_text": "At the beginning of your upkeep, flip a coin...",
+        "colors": [],
+        "color_identity": [],
+        "legalities": { "commander": "banned", "modern": "not_legal" },
+        "rarity": "mythic",
+        "set": "2xm"
+      },
+      "rank": 1,
+      "score": 0.9523,
+      "scryfall_id": "0cb0c586-..."
+    }
+  ]
+}
+
+# ------------------------------------------------------------
+# POST /recommend - Success with query (Stephen re-ranked)
+# ------------------------------------------------------------
+# When "query" is provided, ALS candidates are re-ranked by
+# Stephen ColBERT. Scores reflect Stephen's relevance ranking.
+{
+  "results": [
+    { "card_name": "Cultivate", "card_data": null, "rank": 1, "score": 27.45, "scryfall_id": "b0ef0f4f-..." },
+    { "card_name": "Kodama's Reach", "card_data": null, "rank": 2, "score": 26.12, "scryfall_id": "9a561ebd-..." },
+    { "card_name": "Nature's Lore", "card_data": null, "rank": 3, "score": 24.88, "scryfall_id": "53b43b19-..." }
+  ]
+}
+
+# ------------------------------------------------------------
+# POST /recommend - No DB loaded (scryfall_id is null)
+# ------------------------------------------------------------
+{
+  "results": [
+    { "card_name": "Sol Ring", "card_data": null, "rank": 1, "score": 0.95, "scryfall_id": null }
+  ]
+}
+
+# ------------------------------------------------------------
+# POST /similar - Success
+# ------------------------------------------------------------
+{
+  "similar": [
+    { "card": "Mana Crypt", "score": 0.8732 },
+    { "card": "Arcane Signet", "score": 0.8456 },
+    { "card": "Fellwar Stone", "score": 0.8201 }
+  ]
+}
+
+# ------------------------------------------------------------
+# GET /health - Success
+# ------------------------------------------------------------
+{
+  "status": "ok",
+  "cards": 28456,
+  "dbLoaded": true
+}
+
+# ------------------------------------------------------------
+# Error Responses
+# ------------------------------------------------------------
+
+# 422 - No recognized cards (all input cards unknown)
+{
+  "error": "No recognized cards",
+  "unknown": ["Fake Card A", "Fake Card B"]
+}
+
+# 422 - Commander not found in the card database
+{
+  "error": "Commander not found: Nonexistent Commander"
+}
+
+# 422 - Card not recognized (POST /similar)
+{
+  "error": "Card not recognized",
+  "card": "Nonexistent Card"
+}
+
+# 422 - Commander lookup without a loaded database
+{
+  "error": "Commander lookup requires a loaded card database (--db)"
+}
